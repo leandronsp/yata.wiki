@@ -1,6 +1,6 @@
 Na [última sessão](https://github.com/leandronsp/yata/wiki/001---TCP-Server-em-Ruby) desenvolvemos um TCP server básico. Entretanto, um servidor sem cliente é como fazer um software e ninguém o utilizar. 
 
-Nesta sessão vamos criar um TCP client básico que envia e recebe mensagens do servidor. 
+Nesta sessão vamos criar um TCP client básico que conecta no servidor. 
 
 ## Setup
 
@@ -82,5 +82,57 @@ socket.accept
 
 socket.close
 ```
+Ao listar os sockets, poderá ver que o processo do servidor ainda está ali, `LISTEN`, à espera de clientes `o tempo que for necessário`, e não mais durante 1 minuto como havíamos feito no início. Em seguida, execute o cliente (ainda com a função sleep), e depois veja o que acontece de diferente:
 
+`sudo lsof -i tcp:4242`
+```
+COMMAND   PID    USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+ruby    43122 leandro   11u  IPv6 0x9d048113458a8077      0t0  TCP localhost:57305->localhost:4242 (CLOSE_WAIT)
+```
+Já não vemos mais a linha do server `LISTEN`. Isto se deve ao seguinte:
 
+- quando chega alguma conexão em `socket.accept`, o server fica desbloqueado e continua a execução
+- a próxima linha de execução é `socket.close`. O server fecha o socket e termina a execução do processo. 
+
+Mas a segunda linha ainda está ali, caracterizando que o endpoint (socket virtual) criado para o cliente com `TCPSocket.open` continua ativo, mas por causa da função `sleep` o cliente ainda bloqueia aquele recurso do sistema operacional, porém desta vez com status `CLOSE_WAIT` e não `ESTABLISHED`, que significa: `o socket foi fechado pelo servidor entretanto o sistema operacional está à espera que o cliente encerre a conexão`.
+
+Uma característica importante de um TCP server é que ele pode receber diversas conexões de diferentes clientes no mesmo processo, sem precisar ficar sempre executando novamente o "start" do server. A condição é que seja atendido `um pedido por vez`:
+
+`app/server.rb`
+```
+.
+.
+socket.accept # fica à espera do primeiro cliente. Quando acontece a conexão, prossegue a execução
+socket.accept # fica à espera do segundo cliente. Quando acontece a conexão, prossegue a execução
+
+socket.close # fecha o socket e libera a porta para o sistema operacional
+```
+Mas para fazer um servidor aceitar dezenas ou até centenas de conexões, seria impraticável dar manutenção num código com tantas linhas `socket.accept`. Uma solução para isto é fazer o server ficar em loop infinito, onde a cada iteração ele fica bloqueado à espera do próximo cliente:
+```
+loop do
+  socket.accept
+end
+```
+Agora, ao executar cliente e servidor, podemos confirmar os sockets abertos:
+
+`sudo lsof -i tcp:4242`
+```
+COMMAND   PID    USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+ruby    43459 leandro   10u  IPv6 0x9d048113644ee8f7      0t0  TCP *:4242 (LISTEN)
+ruby    43460 leandro   11u  IPv6 0x9d048113644ed697      0t0  TCP localhost:57374->localhost:4242 (ESTABLISHED)
+ruby    43459 leandro   11u  IPv6 0x9d048113644ed077      0t0  TCP localhost:4242->localhost:57374 (ESTABLISHED)
+```
+
+- Primeira linha, `socket` criado pelo servidor
+- Segunda linha, `socket virtual` (endpoint) criado do lado do cliente, ao `estabelecer` uma conexão com o servidor
+- Terceira linha, `socket virutal` (endpoint) criado do lado do servidor, ao `aceitar/estabelecer` uma conexão com o cliente
+
+Podemos entender que nesta sessão, tudo se resume a `sockets`, que no fim utiliza o sistema de arquivos (`filesystem`) do sistema operacional. 
+
+## Conclusão
+
+Nesta sessão criamos um TCP client básico para nosso TCP server básico, mostrando um pouco do funcionamento do sistema de sockets do sistema operacional. 
+
+Um server básico como este atende um cliente de cada vez, entretanto com técnicas para `paralelizar` as conexões é possível atender diversos clientes quase que ao mesmo tempo. Isto será um tópico mais avançado abordado em sessões futuras. 
+
+Nas próximas sessões vamos explorar como de facto enviar e receber mensagens através destes endpoints criados entre cliente-servidor.
