@@ -135,4 +135,4 @@ Nesta sessão criamos um TCP client básico para nosso TCP server básico, mostr
 
 Um server básico como este atende um cliente de cada vez, entretanto com técnicas para `paralelizar` as conexões é possível atender diversos clientes quase que ao mesmo tempo. Isto será um tópico mais avançado abordado em sessões futuras. 
 
-Nas próximas sessões vamos explorar como de facto enviar e receber mensagens através destes endpoints criados entre cliente-servidor.
+Nas próximas sessões vamos explorar como de facto enviar e receber mensagens através destes endpoints criados entre cliente e servidor.
