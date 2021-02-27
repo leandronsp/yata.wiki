@@ -1,4 +1,4 @@
-Na [última sessão](https://github.com/leandronsp/yata/wiki/001---TCP-Server-em-Ruby) desenvolvemos um TCP server básico. Entretanto, um servidor sem cliente é como fazer um software e ninguém o utilizar. 
+Na [última sessão](https://github.com/leandronsp/yata/wiki/001---TCP-Server-em-Ruby) desenvolvemos um TCP server básico. Entretanto, um servidor sem cliente é como ter um software e ninguém o utilizar. 
 
 Nesta sessão vamos criar um TCP client básico que conecta no servidor. 
 
