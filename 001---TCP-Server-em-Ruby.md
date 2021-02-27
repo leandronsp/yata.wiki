@@ -18,7 +18,7 @@ Primeiramente, vamos criar um diretório chamado `app` na raiz _deste_ projeto -
 ```
 mkdir app
 ```
-Em seguide, criamos o arquivo `server.rb` dentro de `app`, que será a base da nossa aplicação. No topo, devemos incluir/fazer referência ao arquivo da biblioteca padrão, chamado "socket":
+Em seguida, criamos o arquivo `server.rb` dentro de `app`, que será a base da nossa aplicação. No topo, devemos incluir/fazer referência ao arquivo da biblioteca padrão, chamado "socket":
 ```
 require 'socket'
 ```
@@ -32,7 +32,7 @@ Quando a aplicação terminar o trabalho que precisa ser feito, é necessário f
 ```
 socket.close
 ```
-Agora, o código completo desde que é um minúsculo TCP server em Ruby:
+Agora, o código completo deste que é um minúsculo TCP server em Ruby:
 ```
 require 'socket'
 
