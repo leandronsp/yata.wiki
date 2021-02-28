@@ -1,6 +1,6 @@
 [Na sessão anterior](https://github.com/leandronsp/yata/wiki/002---TCP-Client-em-Ruby) criamos um cliente TCP e vimos um pouco do funcionamento dos sockets TCP. 
 
-A partir de agora, já conseguimos fazer com que nosso cliente envie mensagens/pedidos para o servidor:
+A partir de agora, com uma pequena alteração (sbustituir o `sleep`), já conseguimos fazer com que nosso cliente envie mensagens/pedidos para o servidor:
 
 `clients/tcp_client.rb`
 ```
@@ -61,14 +61,14 @@ Nosso cliente envia mensagens mas o nosso servidor não responde nada de volta. 
 ```
 client.puts "Hey, client!"
 ```
-E do lado do cliente, da mesma forma que fizemos o servidor "capturar" e mensagem vinda da conexão, temos de implementar igualmente da seguinte forma:
+E do lado do cliente, da mesma forma que fizemos o servidor "capturar" a mensagem vinda da conexão, temos de implementar igualmente da seguinte forma:
 ```
 # Captura mensagem vinda da conexão com o servidor
 server_response = server.gets
 
 puts "Server response: #{server_response}"
 ```
-Pronto, desta forma temos pronta a infra-estrutura básica do nosso cliente-servidor:
+Desta forma, temos pronta a infra-estrutura básica do nosso cliente-servidor:
 
 `app/server.rb`
 ```
