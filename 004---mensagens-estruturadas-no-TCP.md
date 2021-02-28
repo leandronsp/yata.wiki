@@ -134,7 +134,7 @@ Reiniciamos o servidor e tudo funciona!
 ## Conclusão
 Neste sessão conseguimos estruturar melhor nossas mensagens TCP, fazendo que com tanto o cliente quando o servidor obedeçam a um `determinado padrão`. 
 
-Já vemos que o código do nosso servidor está começando a ficar `mais complexo` com a adição de condicionais (roteamento de mensagens). Qualquer mudança neste código exigirá que façamos todos os testes novamente pra garantir que adição de código não quebre nosso programa, para evitar a introdução de `bugs`. Para evitar repetições nos testes, podemos _automatizá-los_, para que tenhamos um pouco mais de confiança e garantia que, à medida que nosso código fica mais complexo, continua também funcional.  
+Já vemos que o código do nosso servidor está começando a ficar `mais complexo` com a adição de condicionais (roteamento de mensagens). Qualquer mudança neste código exigirá que façamos todos os testes novamente pra garantir que adição de código não quebre nosso programa, para evitar a introdução de `bugs`. No intuito evitar repetições nos testes, podemos _automatizá-los_, para que tenhamos um pouco mais de confiança e garantia que, à medida que nosso código fica mais complexo, continua também funcional.  
 
 
 
