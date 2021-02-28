@@ -21,17 +21,8 @@ leandro@acme.com
 Agora, vamos estruturar como deve ser a resposta do servidor:
 ```
 OK\n
-Email criado
+Email <leandro@acme.com> guardado com sucesso
 ```
-### Casos excepcionais
-Quando estamos desenvolvendo software, devemos sempre contar com casos excepcionais, pois assim conseguimos tratá-los e apresentar as mensagens corretas a quem estiver utilizando nosso software, seja alguém navegando pela plataforma ou até mesmo um cliente TCP.
-
-O quê acontece caso nosso servidor não consiga guardar o email devido alguma falha? Indo além, o quê acontece caso o email já fora previamente guardado? Nestes casos, nosso servidor poderia `responder uma mensagem diferente`, orientando assim o cliente TCP a tomar a melhor decisão possível. 
-```
-ERRO_SERVIDOR\n
-Ocorreu um erro inesperado
-```
-### Show me the code
 Agora que temos nosso próprio "protocolo" para estruturar mensagens no TCP, vamos então modificar o cliente:
 
 `clients/tcp_client.rb`
@@ -73,6 +64,29 @@ puts second_line
 Agora, já conseguimos ver no output do server todas as linhas da mensagem vinda do client request.
 
 ### Roteamento de mensagens
-Ler as mensagens e mostrá-las no output não basta. Temos que verificar o conteúdo de cada linha e tomar uma decisão. Precisamos, `dada uma determinada condição`, encaminhar para a resposta correta, fazendo um bom uso do `roteamento de mensagens`.
+Ler as mensagens e mostrá-las no output não basta. Temos que verificar o conteúdo de cada linha e tomar uma decisão. Precisamos, `dada uma determinada condição`, encaminhar para a resposta correta, fazendo uso do `roteamento de mensagens`, que nada mais é que implementar `estruturas condicionais` no Ruby, mais precisamente, `if-else`.
+
+`app/server.rb`
+```
+...
+loop do 
+  client = socket.accept
+  
+  first_line = client.gets
+  puts first_line
+
+  second_line = client.gets
+  puts second_line
+
+  if first_line == "GUARDAR email"
+    email = second_line
+    response = "OK\nEmail <#{email}> guardado com sucesso"
+    client.puts response
+  end
+
+  client.close
+end
+...
+```
 
 
