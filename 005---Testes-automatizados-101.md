@@ -59,3 +59,47 @@ end
 ```
 Ao rodar o teste `ruby test/app/server_test.rb`, vemos o seguinte resultado:
 ```
+     3: 
+     4: class ServerTest < Test::Unit::TestCase
+     5:   def test_2_plus_2_is_4
+  => 6:     assert_equal sum(2, 2), 4
+     7:   end
+     8:   #include TestHelper
+     9: 
+test/app/server_test.rb:6:in `test_2_plus_2_is_4'
+Error: test_2_plus_2_is_4(ServerTest): NoMethodError: undefined method `sum' for #<ServerTest:0x00007fa0ec0603a8>
+```
+A mensagem de erro indica `NoMethodError: undefined method 'sum' for #<ServerTest:0x00007ff315148a60>`, ou seja, o método `sum` não existe na nossa classe de teste. 
+
+A solução então, passa por criarmos o método:
+```
+...
+class ServerTest < Test::Unit::TestCase
+  def sum(a, b)
+    a + b
+  end
+...
+```
+Vamos correr novamente e...BIG YAY! Os testes passam:
+```
+1 tests, 1 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+```
+Fizemos a primeira etapa, que é ver o teste falhar (🔴). 
+
+Fomos então para a segunda, com o teste a passar (🟢).
+
+Agora, vamos para a última etapa do ciclo que é melhorar o código (refatorar 🔵). Nossos argumentos do método `sum` não têm um nome adequado. "a" e "b" não dizem muita coisa pra quem lê o código meses depois. Portanto, poderíamos mudá-los para `numero_a` e `numero_b`, respectivamente.
+```
+...
+def sum(numero_a, numero_b)
+  numero_a + numero_b
+end
+...
+```
+Corremos o teste e continua a passar!
+
+## Conclusão
+Para não ficar uma sessão muito densa, nesta vamos cobrir apenas este cenário básico de testes. Na próxima, vamos começar a escrever testes reais para nosso servidor. 
+    
+    
