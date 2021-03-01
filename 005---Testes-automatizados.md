@@ -16,6 +16,46 @@ Este ciclo deve ser repetido para o próximo teste, e mais quantos testes forem 
 
 TDD tem sido demonstrada como sendo uma prática muito útil, pois ajuda a quebrar problemas grandes em problemas menores, ajuda a guiar o design e qualidade do código e também ajuda a ter uma boa cobertura de testes automatizados. 
 
-- Pensar em pequenos passos (baby steps)
-- Guiar o design do código baseado nestes pequenos passos
-- Automatização de testes
+### Testes para a nossa aplicação
+Em termos de `client`, para o momento não vale a pena criarmos testes pois nosso client tem sido até agora, na verdade, _nosso teste_. Porém manual, pois temos sempre de correr o comando `ruby clients/tcp_client.rb` no terminal. Sem mencionar que, à medida que adicionamos mais mensagens para serem enviadas ao servidor, teremos de desenvolver clients mais versáteis ou até mesmo repetir muito código a fim de termos _vários clientes_.
+
+Já no servidor, podemos nos beneficiar muito dos testes automatizados pois é nele que estará toda a lógica da nossa aplicação. 
+
+### Como testar nosso servidor
+Neste momento, vamos adotar uma estratégia de _testes de integração_, onde testamos o envio de mensagens para o servidor através do TCP, bem como as mensagens que o servidor responde. 
+
+Para tanto, nosso teste precisa `simular um client`. E com isso, precisamos garantir que o servidor esteja iniciado, caso contrário os testes falham. 
+
+Nossos testes ficarão num diretório chamado `tests`, que deverá ficar na raiz do projeto:
+```
+mkdir tests
+```
+Como nosso servidor está em `app/server.rb`, convém que utilizemos a convenção do mesmo caminho no diretório dos testes, portanto:
+```
+mkdir tests/app
+touch tests/app/server_test.rb
+```
+A primeira linha do nosso arquivo deve incluir o arquivo de testes da biblioteca padrão do Ruby:
+```
+require 'test/unit'
+```
+Com isso temos acesso a todas as classes de teste que estão na biblioteca padrão. 
+
+Agora, vamos declarar nossa classe de teste que [deve _herdar_](http://shipit.resultadosdigitais.com.br/blog/composicao-e-heranca-no-ruby/) de `Test::Unit::TestCase` do Ruby.
+```
+class ServerTest < Test::Unit::TestCase
+end
+```
+Então, podemos implementar nosso primeiro teste básico, que por exemplo chama um método que soma 2 números:
+```
+class ServerTest < Test::Unit::TestCase
+  def test_2_plus_2_is_4
+
+    # Compara 2 argumentos. Um é o resultado da chamada de um método. O outro, o número 4.
+    assert_equal sum(2, 2), 4
+
+  end
+end
+```
+Ao rodar o teste `ruby test/app/server_test.rb`, vemos o seguinte resultado:
+```
