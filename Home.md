@@ -7,3 +7,5 @@
 [004 - Mensagens estruturadas no TCP](https://github.com/leandronsp/yata/wiki/004---mensagens-estruturadas-no-TCP)
 
 [005 - Testes automatizados 101](https://github.com/leandronsp/yata/wiki/005---Testes-automatizados-101)
+
+[006 - Testando nosso servidor](https://github.com/leandronsp/yata/wiki/006---Testando-nosso-servidor)
