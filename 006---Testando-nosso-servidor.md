@@ -56,14 +56,95 @@ Esperávamos `"CRIADO\n" + "Email <test@acme.com> guardado com sucesso\n` mas a 
 def test_save_email
   server = TCPSocket.open('localhost', 4242)
 
-  server.puts "GUARDAR email\nteste@acme.com" <--- request
+  server.puts "GUARDAR email\nteste@acme.com"
 
-  response = server.gets <--- response
+  response = '' <--- precisamos concatenar uma string "default" com cada linha lida no socket
+  while line = server.gets; response += line; end <--- concatena a response cada linha lida no socket
 
-  ## A resposta do servidor deve ser exatamente igual à expectativa desejada (primeiro argumento):
+  ## Neste momento, nossa variável "response" já tem todas as linhas lidas so socket
   assert_equal "CRIADO\nEmail <teste@acme.com> guardado com sucesso\n", response
 end
 ...
 ```
+HUGE YAY, os testes passam! Mas não vamos esquecer de fazer o socket do server na última linha do método de teste:
+```
+def test_save_email
+  ...
+  server.close
+end
+```
+### Red, green...REFACTOR!
+A lógica do response pode ser re-utilizada para vários testes pois o padrão tem potencial para repetir. Vamos colocar a lógica do response num método à parte:
+```
+def test_save_email
+  server = TCPSocket.open('localhost', 4242)
+
+  server.puts "GUARDAR email\nteste@acme.com"
+  response = read_response(server)
+
+  assert_equal "CRIADO\nEmail <teste@acme.com> guardado com sucesso\n", response
+  server.close
+end
+
+def read_response(server)
+  response = ''
+  while line = server.gets
+    response +=  line
+  end
+  response
+end
+```
+### Testando um novo tipo de mensagem
+Imaginemos o cenário onde, além do nosso servidor ser capaz de guardar um email com a mensagem `GUARDAR email`, também iríamos querer um pedido para `GET email\ntest@acme.com`, de modo a sabermos se o email foi guardado no servidor. Ao que a resposta do servidor poderia ser:
+```
+OK\n
+test@acme.com
+```
+Vamos então adicionar um teste ao nosso arquivo de testes:
+```
+
+`tests/app/server_test.rb`
+...
+def test_get_email
+  server = TCPSocket.open('localhost', 4242)
+
+  server.puts "GET email\nteste@acme.com"
+  response = read_response(server)
+
+  assert_equal "OK\nteste@acme.com\n", response
+  server.close
+end
+...
+```
+Ao testar, vemos o teste falhando com a seguinte mensagem:
+```
+test/app/server_test.rb:21:in `test_get_email'
+<"OK\n" + "test@acme.com\n"> expected but was
+<"">
+```
+Ora, esperávamos `OK\test@acme.com\n` mas a resposta foi `""` (vazia). Provavelmente, nosso servidor não sabe como responder a este pedido.
+Temos então de implementá-lo:
+
+`app/server.rb`
+```
+...
+if first_line == "GUARDAR email\n"                          
+  email = second_line.chomp                                 
+  response = "CRIADO\nEmail <#{email}> guardado com sucesso"
+  client.puts response                                      
+elsif first_line == "GET email\n"     <------------ Nova condicional, respondendo tbm a outro tipo de mensagem
+  email = second_line.chomp                                 
+  response = "OK\n#{email}"           <------------ Novo tipo de resposta                      
+  client.puts response                                      
+end
+...                                                         
+```
+_Não esqueçamos de reiniciar o server_, rodar os testes novamente e..VOILÀ! #todosTestePassa
+
+## Conclusão
+Este sessão, em conjunto com a sessão 5, embora densa, nos permitiu criar a base de testes para adicionarmos mais funcionalidades ao nosso servidor. 
+
+Nas próximas sessões vamos adicionar mais tipos de mensagens e explorar alguns padrões de organização de código para deixar nosso server escalável para manutenção.
+
 
  
