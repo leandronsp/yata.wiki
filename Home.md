@@ -11,3 +11,5 @@
 [006 - Testando nosso servidor](https://github.com/leandronsp/yata/wiki/006---Testando-nosso-servidor)
 
 [007 - Refatorando o teste](https://github.com/leandronsp/yata/wiki/007---Refatorando-o-teste)
+
+[008 - Persistindo informações em arquivos](https://github.com/leandronsp/yata/wiki/008---Persistindo-informações)
