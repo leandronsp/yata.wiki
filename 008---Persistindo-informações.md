@@ -87,3 +87,118 @@ assert_equal 'test@acme.com', emails[0]
 ```
 All tests passed!
 
+## Testando o `GET email`
+A lógica para testar o `GET ` é ligeiramente diferente do `GUARDAR`. Queremos garantir que o servidor seja capaz de _ler_ o email que está persistido no arquivo.
+
+O teste `test_get_email` já cobre um cenário bastante razoável, pois podemos assumir que se o servidor _respondeu_ com o email, conseguiu ler a partir do arquivo. 
+
+Mas sabemos que não é isto que está acontecendo no servidor:
+```
+elsif first_line == "GET email\n"
+  email = second_line.chomp      
+  response = "OK\n#{email}"      
+  client.puts response           
+end                              
+```
+O servidor, sem verificar nada, responde o próprio email que o cliente pediu, sem consultar o arquivo.  Vamos então modificar isto, com a seguinte lógica:
+
+- servidor lê o conteúdo do arquivo
+- para cada email no arquivo, compara com o email que o cliente pediu
+- se encontrar o email do cliente no arquivo, responde `"OK\n#{email}"`
+```
+...
+elsif first_line == "GET email\n"       
+  email = second_line.chomp             
+                                        
+  content = File.read('./db/emails.txt')
+  emails = content.split("\n")          
+                                        
+  if emails.include?(email)             
+    response = "OK\n#{email}"           
+  end                                   
+                                        
+  client.puts response                  
+end                                     
+...
+```
+Nosso teste continua passando! 
+
+Agora, o que acontece se o cliente pedir um email que não existe no arquivo? Poderíamos estabelecer o requisito onde, para um email não encontrado, o servidor responde `NotFound` ao cliente. Podemos escrever o seguinte teste:
+```
+def test_get_email_not_found                
+  server.puts "GET email\nsomeemail@acme.com"
+                                            
+  assert_equal "NotFound\n", response         
+end                                         
+```
+Ao rodar o teste:
+```
+<"NotFound\n"> expected but was
+<"\n">
+Failure: test_get_email_not_found(ServerTest)
+```
+Isto significa que a resposta foi vazia ao invés de `NotFound`. Modificando a lógica:
+```
+...
+if emails.include?(email)  
+  response = "OK\n#{email}"
+else                       
+  response = "NotFound\n"  
+end                        
+...
+```
+Reiniciamos o server, rodamos os testes e:
+```
+3 tests, 5 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+```
+YAY!
+
+### Refactoring
+A regra de negócio no nosso servidor já está ficando complexa. A escrita/leitura de arquivos pode ser extraída para métodos à parte (os métodos devem ficar antes do início do loop):
+```
+...
+def save_to_db(email)                   
+  File.write('./db/emails.txt', email)  
+end                                     
+                                        
+def exist_in_db?(email)                 
+  content = File.read('./db/emails.txt')
+  emails = content.split("\n")          
+                                        
+  emails.include?(email)                
+end                                     
+
+loop do
+...
+```
+Agora, dentro do loop, nosso código fica um pouco mais clean:
+```
+...
+if first_line == "GUARDAR email\n"                          
+  email = second_line.chomp                                 
+                                                            
+  save_to_db(email)                                         
+                                                            
+  response = "CRIADO\nEmail <#{email}> guardado com sucesso"
+  client.puts response                                      
+elsif first_line == "GET email\n"                           
+  email = second_line.chomp                                 
+                                                            
+  if exist_in_db?(email)                                    
+    response = "OK\n#{email}"                               
+  else                                                      
+    response = "NotFound\n"                                 
+  end                                                       
+                                                            
+  client.puts response                                      
+end
+...                                                         
+```
+Reiniciar, rodar os testes, e confirmar que todos passam. 
+
+## Conclusão
+Nesta sessão implementamos no nosso servidor a capacidade de persistir e ler informações a partir de um arquivo. Nas próximas, vamos explorar padrões arquiteturais para uma melhor organização do nosso código.
+
+
+
