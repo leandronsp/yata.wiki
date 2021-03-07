@@ -13,3 +13,5 @@
 [007 - Refatorando o teste](https://github.com/leandronsp/yata/wiki/007---Refatorando-o-teste)
 
 [008 - Persistindo informações em arquivos](https://github.com/leandronsp/yata/wiki/008---Persistindo-informações)
+
+[009 - Introdução a padrões arquiteturais (SRP)](https://github.com/leandronsp/yata/wiki/009---Introdução-a-padrões-arquiteturais-(SRP))
