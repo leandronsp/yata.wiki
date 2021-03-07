@@ -15,3 +15,5 @@
 [008 - Persistindo informações em arquivos](https://github.com/leandronsp/yata/wiki/008---Persistindo-informações)
 
 [009 - Introdução a padrões arquiteturais (SRP)](https://github.com/leandronsp/yata/wiki/009---Introdução-a-padrões-arquiteturais-(SRP))
+
+[010 - Refactoring no start dos testes](https://github.com/leandronsp/yata/wiki/010---Refactoring-no-start-dos-testes)
