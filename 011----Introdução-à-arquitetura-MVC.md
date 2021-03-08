@@ -68,3 +68,5 @@ Com isto, o _Controller_ pode apenas conhecer a _Action_, tendo como responsabil
 Nesta sessão continuamos aplicando o SRP na nossa aplicação, o que naturalmente nos levou a um dos padrões arquiteturais mais importantes, o `MVC`. 
 
 [O código deste PullRequest](https://github.com/leandronsp/yata/pull/13) contém todos os detalhes em código desta mudança. 
+
+Ainda não temos _View_ implementada decentemente, o que será o foco da próxima sessão.
