@@ -18,4 +18,4 @@
 
 [010 - Refactoring no start dos testes](https://github.com/leandronsp/yata/wiki/010---Refactoring-no-start-dos-testes)
 
-[011 - Arquitetura MVC](https://github.com/leandronsp/yata/wiki/011---Arquitetura-MVC)
+[011 - Introdução à arquitetura MVC](https://github.com/leandronsp/yata/wiki/011----Introdução-à-arquitetura-MVC)
