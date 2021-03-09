@@ -21,3 +21,7 @@
 [011 - Introdução à arquitetura MVC](https://github.com/leandronsp/yata/wiki/011----Introdução-à-arquitetura-MVC)
 
 [012 - Implementando a "View" no MVC](https://github.com/leandronsp/yata/wiki/012---Implementando-a-%22View%22-no-MVC)
+
+[013 - Criando um endpoint HTTP](https://github.com/leandronsp/yata/wiki/013---criando-um-endpoint-HTTP)
+
+[014 - Implementando suporte completo a HTTP](https://github.com/leandronsp/yata/pull/16)
