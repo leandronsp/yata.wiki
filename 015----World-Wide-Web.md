@@ -36,3 +36,34 @@ Com o uso massivo da internet e a necessidade de comunicação via hipertexto, v
 HTML é uma _linguagem de marcação_ utilizada para organizar elementos hipertexto, suportada por praticamente todos os navegadores web modernos. Um navegador como o Chrome, IE ou Firefox é capaz de interpretar HTML e renderizar a informação de acordo com o que foi "marcado". Para organizarmos elementos no documento, fazemos uso de `HTML tags`.
 
 Inclusive, o HTTP fornece um tipo de conteúdo específico para HTML: `text/html`. Com isto, concluímos então que um navegador web é, ao mesmo tempo, um _cliente HTTP_ e um _interpretador de HTML_, sendo a principal ferramenta utilizada para comunicação Web. 
+
+### Modificando conteúdo de texto para HTML
+No nosso servidor, que neste momento _responde em formato HTTP_ mas com tipo _texto_ apenas, precisamos fazer modificações para que as respostas sejam _HTML_, para que possamos chamá-lo de _aplicação web_.
+
+Por causa do MVC e porque separamos a resposta em `ViewModels`, conseguimos fazer uma mudança muito simples para atingir este objetivo. Vamos analisar nosso `HelloViewModel`:
+```
+class HelloViewModel
+  def self.show     
+    "Hello"
+  end               
+end                 
+```
+Sabemos que o controller irá enviar de volta esta resposta ao cliente. Para modificarmos este tipo de conteúdo para HTML, e no cenário onde queremos colocar o texto como um "título" no documento, podemos colocá-lo em volta de uma tag `h1`:
+```
+class HelloViewModel
+  def self.show     
+    "<h1>Hello</h1>"
+  end               
+end                 
+```
+Agora, precisamos que o controller responda, além do `body` HTML, um response header também contendo o tipo de conteúdo, para que o navegador possa utilizar a renderização adequada:
+```
+class HelloController < BaseController                           
+  def show                                                       
+    body = HelloViewModel.show                                   
+                                                                 
+    render status: 200, body: body, 'Content-Type' => 'text/html'
+  end                                                            
+end                                                              
+```
+E pronto! A partir deste momento, já podemos dizer que nossa aplicação é Web!
