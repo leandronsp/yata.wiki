@@ -25,3 +25,5 @@
 [013 - Criando um endpoint HTTP](https://github.com/leandronsp/yata/wiki/013---criando-um-endpoint-HTTP)
 
 [014 - Implementando suporte completo a HTTP](https://github.com/leandronsp/yata/wiki/014---convertendo-o-servidor-para-HTTP)
+
+[015 - World Wide Web](https://github.com/leandronsp/yata/wiki/015----World-Wide-Web)
