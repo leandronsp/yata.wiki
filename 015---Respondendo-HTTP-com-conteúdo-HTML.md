@@ -18,4 +18,4 @@ test@example.com
 Desta forma, algum _client_ que esteja preparado para mostrar o conteúdo em plain text, pode tomar alguma decisão baseando-se no `Content-Type` informado pelo servidor.
 
 ### Enriquecendo o conteúdo
-
+Vamos supor que o client seja capaz de mostrar
