@@ -16,7 +16,7 @@ Claro que mais modelos poderão surgir, mas ao invés de pensarmos na aplicaçã
 ### Home page (pública)
 A homepage pública é a pagina que todas as pessoas conseguem ver. É a raiz da nossa aplicação. Em alguns projetos, é também conhecida como "página institucional do produto".
 
-Na primeira versão da nossa homepage, vamos apenas ter um link para a página de Login (que ainda não existe também, mas vamos implementar adiante nesta sessão). 
+Na primeira versão da nossa homepage, vamos apresentar um _HTML com link para a página de Login_ (que ainda não existe também, mas vamos implementar nas sessões seguintes). 
 
 Começamos, então, escrevendo um teste HTTP para esta página:
 ```
@@ -25,6 +25,7 @@ server.puts(request)
 
 expected = %{
   HTTP/1.1 200\r\n
+  Content-Type: text/html
   \r\n\r\n
   <a href="/login">Login</a>
 }
