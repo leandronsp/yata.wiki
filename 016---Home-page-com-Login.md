@@ -1,4 +1,4 @@
-A partir deste momento, vamos começar a criar a estrutura real de nossa aplicação. Até agora, temos trabalhado com modelos tais como `Email` ou até mesmo um `HelloController` apenas para fins didáticos, mas o que importa mesmo é que passemos a utilizar os modelos _da regra de negócio_ para nossa aplicação, que é um _gerenciados de tarefas_, ou "ToDo application". 
+A partir deste momento, vamos começar a criar a estrutura real de nossa aplicação. Até agora, temos trabalhado com modelos tais como `Email` ou até mesmo um `HelloController` apenas para fins didáticos, mas o que importa mesmo é que passemos a utilizar os modelos _da regra de negócio_ para nossa aplicação, que é um _gerenciador de tarefas_, ou "ToDo application". 
 
 ### Pensando na modelagem
 Uma aplicação de ToDo tasks é basicamente composta por 2 modelos principais:
