@@ -26,7 +26,7 @@ server.puts(request)
 expected = %{
   HTTP/1.1 200\r\n
   \r\n\r\n
-  <
+  <a href="/login">Login</a>
 }
 
 assert_equal expected, response
