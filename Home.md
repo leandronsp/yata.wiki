@@ -27,3 +27,5 @@
 [014 - Implementando suporte completo a HTTP](https://github.com/leandronsp/yata/wiki/014---convertendo-o-servidor-para-HTTP)
 
 [015 - World Wide Web](https://github.com/leandronsp/yata/wiki/015----World-Wide-Web)
+
+[016 - Home Page](https://github.com/leandronsp/yata/wiki/016---Home-page)
