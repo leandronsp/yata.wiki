@@ -10,9 +10,21 @@ Vamos analisar o formulário de login e seu comportamento:
   <input type="submit" value="Entrar" />                
 </form>                                                                                                
 ```
-Quando o botão `input:submit` "Entrar" é pressionado, o navegador realiza o seguinte fluxo:
+Supondo que a pessoa preencheu email com `test@acme.com` e password `pass123`, quando pressiona o botão `input:submit` "Entrar", o navegador realiza o seguinte fluxo:
 
-- Avalia a ação a ser realizada em `form -> action="/login"`
+- Identifica a ação a ser realizada em `form -> action="/login"`
 - Identifica o método/verbo HTTP em `form -> method="POST"`
 - Prepara o body do request a partir dos _valores dos inputs_: `input -> name="email"` e `input -> name="password"`
+
+Com isto, o navegador faz um pedido HTTP ao servidor através do endereço atual do site, neste caso, `http://localhost:4242`:
+```
+----> Server: http://localhost:4242
+----> Request HTTP:
+
+POTS /login HTTP/1.1\r\n
+Content-Length: 36\r\n
+\r\n
+email=test@acme.com&password=pass123
+```
+
  
