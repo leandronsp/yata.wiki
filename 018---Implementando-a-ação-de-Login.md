@@ -80,6 +80,71 @@ E o controller:
 render status: 301, 'Location' => 'http://localhost:4242/'
 ...
 ```
+Testamos no navegador e vemos que, após o login, somos redirecionados para a home page! Podemos confirmar no devtools do Chrome:
+```
+Request URL: http://localhost:4242/login
+Request Method: POST
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 38
+email: test@acme.com
+password: pass123
+
+---- Response ----
+Status Code: 301 
+Location: http://localhost:4242/
+```
+E é por causa do status `301` com `Location` header que o navegador faz um novo pedido para a homepage!
+
+### Mas a home page não mostra informações do user
+É verdade, ao sermos redirecionados para a home page, vemos apenas o link para Login, sem informações do user que está autenticado, por exemplo o email. 
+
+Uma forma bem simples de resolver isto, seria o servidor colocar no `Location` um parâmetro na _query string_ da URL, sendo que, depois, na home page poderíamos verificar se o parâmetro foi enviado e, assim, renderizar o email na página. 
+
+`LoginController`:
+```
+...
+render status: 301, 'Location' => "http://localhost:4242/?email=#{email}"
+...
+```
+
+`HomeController`:
+```
+...
+body = HomeViewModel.show(params[:email])
+render status: 200, body: body, 'Content-Type' => 'text/html'
+```
+E com uma ligeira modificação no `HomeViewModel`:
+```
+class HomeViewModel                                             
+  def self.show(email = nil)                                    
+    if email                                                    
+      content = File.read('./app/views/home/authenticated.html')
+      content.gsub("{{email}}", email)                          
+    else                                                        
+      File.read('./app/views/home/guest.html')                  
+    end                                                         
+  end                                                           
+end
+
+## authenticated.html
+<p>{{email}}</p>
+<a href="/">Home</a>
+
+## guest.html
+<a href="/login">Login</a>                                                             
+```
+Sendo o arquivo `guest` contendo o html com o link para login; e o arquivo `authenticated` contendo o html com o email da pessoa autenticada. 
+
+Mas o quê acontece se clicarmos o "Home" estando "autenticados"? Somos novamente enviados para a homepage sem o email. Isto porque, entre _diferentes requests_, o servidor não _guarda estado_ do cliente, ou seja, não sabe que o cliente `já fez um pedido anteriormente`. É característica do funcionamento do TCP: as informações enviadas pela rede não são, por padrão, _lembradas entre diferentes pedidos. 
+
+Sabemos que o navegador "conhece" o user, no sentido em que é uma aplicação instalada no computador da pessoa. E o servidor também "conhece" a pessoa, caso suas informações estejam persistidas em uma base de dados. Como fazer ambos trocarem informação em comum (por exemplo, email) entre diferentes requests?
+
+Com isto, cria-se a necessidade de estabelecermos uma "Sessão" entre cliente (navegador) e servidor. Em outras palavras, o servidor precisa enviar um _header especial_ com a informação em comum (email do user, ou até mesmo um ID caso tenha), para que o navegador possa guardar esta informação e enviá-la _entre diferentes requests_ à aquele site. A este header especial chamamos `Cookie`. 
+
+### HTTP Cookies
+Com `Cookies`, um HTTP server pode enviar qualquer informação para que o HTTP client a envie de volta em futuros requests. É uma forma de dizer: "Hey cliente, toma aqui esta informação. Guarde-a bem, e me envie em futuros requests, pois irei precisar saber quem é esta pessoa que quer utilizar a plataforma". 
+
+Sendo assim, o server consegue, sempre que haja um `Cookie` no request, verificar a informação contida e validar na base de dados. Este mecanismo permite que, em um site web, consigamos ver na página mensagens como "Olá João, seja bem-vindo de volta!".
 
 
                                                     
