@@ -187,7 +187,7 @@ body = HomeViewModel.show(cookie[:email])
 ```
 
 ## Conclusão
-Esta sessão, embora um pouco densa, foi muito importante para verificarmos conceitos importantes para desenvolvimento web, como comportamento de formulário HTMl, redirecionamento HTTP e partilha de informação entre diferentes requests com HTTP Cookies. 
+Esta sessão, embora um pouco densa, foi muito importante para verificarmos conceitos importantes para desenvolvimento web, tais como comportamento de formulário HTMl, redirecionamento HTTP e partilha de informação entre diferentes requests com HTTP Cookies. 
 
 
 
