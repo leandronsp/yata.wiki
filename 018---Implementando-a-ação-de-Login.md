@@ -146,6 +146,54 @@ Com `Cookies`, um HTTP server pode enviar qualquer informação para que o HTTP 
 
 Sendo assim, o server consegue, sempre que haja um `Cookie` no request, verificar a informação contida e validar na base de dados. Este mecanismo permite que, em um site web, consigamos ver na página mensagens como "Olá João, seja bem-vindo de volta!".
 
+Vamos analisar o fluxo com Cookies:
+```
+---- Submit de Login ----
+POST /login
+Content-Length: 39
+email=test@acme.com&password=pass123
+
+---- Response ----
+Status: 301
+Location: http://localhost:4242/
+Set-Cookie: email=test@acme.com; path=/; HttpOnly
+```
+Com isto, o navegador pode realizar futuros requests com o `Cookie`, por exemplo:
+```
+GET /my-tasks
+Cookie: email=test@acme.com
+```
+Do lado do servidor, esta rota, caso estivesse mapeada, iria extrair o email contido no `Cookie` e utilizá-lo para mostrar as _tasks do user test@acme.com_. 
+
+Lembrando que, os _Cookies_ sempre ficam guardados no navegador do user, tendo este o poder total de apagá-los do navegador sempre que achar pertinente. Por isto, cabe a quem desenvolve software analisar que tipo de informação _vale a pena_ colocar dentro do Cookie. 
+
+### Finalizando código
+Vamos então ver como ficar a versão final do código:
+```
+# LoginControllerTest
+...
+assert response[:status] == 301                                                   
+assert response[:headers]['Location'] == 'http://localhost:4242/'                 
+assert response[:headers]['Set-Cookie'] == 'email=test@acme.com; path=/; HttpOnly'
+
+# LoginController
+...
+render status: 301, 'Location' => 'http://localhost:4242/',           
+                    'Set-Cookie' => "email=#{email}; path=/; HttpOnly"
+
+# HomeController
+...
+body = HomeViewModel.show(cookie[:email])
+```
+
+## Conclusão
+Esta sessão, embora um pouco densa, foi muito importante para verificarmos conceitos importantes para desenvolvimento web, como comportamento de formulário HTMl, redirecionamento HTTP e partilha de informação entre diferentes requests com HTTP Cookies. 
+
+
+
+
+
+
 
                                                     
 
