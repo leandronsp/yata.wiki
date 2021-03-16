@@ -35,3 +35,5 @@
 [018 - Implementando a ação de Login](https://github.com/leandronsp/yata/wiki/018---Implementando-a-ação-de-Login)
 
 [019 - Implementando Registro (Criar nova conta)](https://github.com/leandronsp/yata/wiki/019---Implementando-formulário-de-Registro-(Criar-nova-conta))
+
+[020 - Segurança nas Passwords](https://github.com/leandronsp/yata/wiki/020---Segurança-nas-Passwords)
