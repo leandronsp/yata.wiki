@@ -33,3 +33,5 @@
 [017 - Formulário para Login](https://github.com/leandronsp/yata/wiki/017---Formulário-de-Login)
 
 [018 - Implementando a ação de Login](https://github.com/leandronsp/yata/wiki/018---Implementando-a-ação-de-Login)
+
+[019 - Implementando Registro (Criar nova conta)](https://github.com/leandronsp/yata/wiki/019---Implementando-formulário-de-Registro-(Criar-nova-conta))
