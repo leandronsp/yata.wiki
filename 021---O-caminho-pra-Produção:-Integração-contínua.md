@@ -64,7 +64,7 @@ Em resumo, este _workflow_ define o seguinte fluxo de integração:
 
 Se o workflow terminar com _sucesso_, no caso em que todo o setup corra bem assim como os testes automatizados, o Github adiciona um "check verde" no Pull Request, para que assim o PR possa ser integrado à branch principal (main).
 
-Se o workflow terminar com _falha_, seja no setup ou algum teste que teve a regra de negócio quebrada, o Github adiciona um "check vermelho: no PR, para que assim a pessoa que desenvolve possa corrigir o que for necessário antes de ser integrado à branch principal. Após correção e novo commit no PR, um novo _workflow_ é acionado e o processo se repete.
+Se o workflow terminar com _falha_, seja no setup ou algum teste que teve a regra de negócio quebrada, o Github adiciona um "check vermelho" no PR, para que assim a pessoa que desenvolve possa corrigir o que for necessário antes de ser integrado à branch principal. Após correção e novo commit no PR, um novo _workflow_ é acionado e o processo se repete.
 
 ## Conclusão
 Neste sessão vimos um resumo da importância de entregas contínuas, o que nos levou primeiramente a implementarmos _integração contínua_ com Github Actions. O Github [possui uma documentação vasta](https://docs.github.com/en/actions) para as Actions, que pode ser explorado para cenários bastante complexos de desenvolvimento.
