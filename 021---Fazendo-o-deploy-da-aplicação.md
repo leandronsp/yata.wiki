@@ -1,1 +1,0 @@
-Ok, até aqui temos uma aplicação web muito simples em Ruby, que contempla apenas uma página de login e outra de registro, amb
