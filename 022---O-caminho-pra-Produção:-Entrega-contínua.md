@@ -15,4 +15,4 @@ Neste momento, a forma que utilizamos para acessar a aplicação é através da 
 
 Para expor a aplicação publicamente _a partir de nosso computador_, teríamos que configurar túneis de rede entre outras coisas relativas a _networking_, o que seria um disperdício, mesmo porque não faz sentido nosso computador servir a versão para o cliente, pois isto nos obrigaria a tê-lo sempre ligado. 
 
-Precisamos garantir que a aplicação vai funcionar em algum _computador ligado à internet_, 24 horas por dia, 7 dias por semana. Precisamos, portanto, de [computação em nuvem](https://en.wikipedia.org/wiki/Cloud_computing), muitas vezes referido por apenas "cloud".
+Precisamos garantir que a aplicação vai funcionar em algum _computador ligado à internet_, 24 horas por dia, 7 dias por semana. Precisamos, portanto, de [computação em nuvem](https://en.wikipedia.org/wiki/Cloud_computing), termo muitas vezes referido por apenas "cloud".
