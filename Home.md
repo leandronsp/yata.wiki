@@ -37,3 +37,5 @@
 [019 - Implementando Registro (Criar nova conta)](https://github.com/leandronsp/yata/wiki/019---Implementando-formulário-de-Registro-(Criar-nova-conta))
 
 [020 - Segurança nas Passwords](https://github.com/leandronsp/yata/wiki/020---Segurança-nas-Passwords)
+
+[021 - O caminho para Produção: Integração Contínua](https://github.com/leandronsp/yata/wiki/021---O-caminho-pra-Produção:-Integração-cont%C3%ADnua)
