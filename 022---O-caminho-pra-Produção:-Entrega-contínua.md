@@ -73,3 +73,110 @@ Para fazer isto, teríamos que _criar scripts com linguagens de programação_ q
 
 Entretanto, criar tais scripts consomem tempo e, como a maior parte das pessoas que desenvolvem precisam passar a maior parte do tempo _criando features para o produto final_, ferramentas como [Terraform](https://www.terraform.io) e [Pulumi](https://www.pulumi.com) acabam por ajudar a automatizar a [_infra-estrutura com código_](https://en.wikipedia.org/wiki/Infrastructure_as_code), ou "Infrastructure as Code" (IaC).
 
+### Pulumi ou Terraform?
+O Pulumi, assim como Terraform, suporta diversos cloud providers. Isto por si só é uma grande vantagem, pois caso haja a necessidade de mudar para outro provider no futuro, temos de fazer pouca mudança para ter a nova infra criada neste novo provider. Sem contar que podemos ter, no mesmo projeto, diversos providers ao mesmo tempo. 
+
+A grande vantagem do Pulumi é que nos permite utilizar linguagens de programação que já estamos habituados (Python, Go, JS) para escrever os scripts, ao passo que Terraform possui sua própria "sintaxe". Mas ambas são ótimas para gerenciar o _estado da infra-estrutura_.
+
+Para este projeto, *vamos utilizar o Pulumi* devido à flexibilidade na linguagem, pelo que iremos escrever nossos scripts em [Javascript](https://en.wikipedia.org/wiki/JavaScript). Para isto, temos de ter o NodeJS instalado em nosso computador, assim como [Yarn](https://yarnpkg.com), que iremos utilizar para adicionar as dependências de runtime.
+
+### Configurando IaC com Pulumi
+Além de [criar uma conta](http://pulumi.com), temos que [instalar](https://www.pulumi.com/docs/get-started/aws/begin/) o executável do Pulumi na nossa máquina local, assim como fizemos com AWS CLI. 
+
+O Pulumi basicamente aborda 3 conceitos principais: 
+- `Stack`, que é o conjunto de recursos que iremos gerenciar. Podemos ter diversas Stacks caso seja necessário.
+- `Resource`, que é o recurso criado no cloud provider. O recurso sempre está relacionado a uma `Stack`
+- `Configuration`, utilizada para colocarmos variáveis específicas e que serão utilizadas aquando na criação/atualização dos recursos
+
+_O Pulumi vai buscar as configurações da AWS em `~/.aws/credentials` para quando executarmos os comandos._
+
+Dentro do diretório `iac`, vamos criar o primeiro arquivo `Pulumi.yaml` que o Pulumi utiliza para ler e criar o projeto na nossa conta:
+
+`Pulumi.yaml`
+```
+name: yata-iac       
+runtime: nodejs  <--------- aqui definimos que o runtime para executar os scripts será nodejs, pois iremos escrever em Javascript
+description: Yata IaC
+```
+Agora vamos criar a stack, a qual vamos dar o nome "prod":
+```
+pulumi stack init prod
+```
+Stack criada. Vamos que adicionar as dependências do runtime para o Pulumi utilizar o [runtime correto](https://www.pulumi.com/docs/intro/languages/):
+```
+yarn add @pulumi/pulumi
+yarn add @pulumi/aws
+```
+Com isto, os arquivos `package.json` e `yarn.lock` foram adicionados ao projeto. Pronto, já podemos escrever o script `iac/index.js`. Começamos por adicionar os packages do runtime JS do Pulumi:
+```
+"use strict";                                                                                  
+                                                                                               
+const aws = require("@pulumi/aws");                                                            
+const pulumi = require("@pulumi/pulumi");                   
+```
+Vamos também utilizar a configuração do Pulumi para buscar alguns valores que _são sensíveis e não deveriam estar no Git_:
+```
+let config = new pulumi.Config();
+```
+Agora, vamos criar os `security groups` com regras de segurança necessárias para a instância:
+```
+let securityGroupSsh = new aws.ec2.SecurityGroup("ssh-from-allowed-ip", {                      
+  ingress: [                                                                                   
+    { protocol: "tcp", fromPort: 22, toPort: 22, cidrBlocks: [config.require("ssh-from-ip")] },
+  ],                                                                                           
+  egress: [                                                                                    
+    { fromPort: 0, toPort: 0, protocol: "-1", cidrBlocks: ["0.0.0.0/0"] },                     
+  ],                                                                                           
+  tags: {                                                                                      
+    Name: "ssh-from-allowed-ip",                                                               
+  }                                                                                            
+});                                                                                            
+                                                                                               
+let securityGroupHttp = new aws.ec2.SecurityGroup("http", {                                    
+  ingress: [                                                                                   
+    { protocol: "tcp", fromPort: 4242, toPort: 4242, cidrBlocks: ["0.0.0.0/0"] },              
+  ],                                                                                           
+  egress: [                                                                                    
+    { fromPort: 0, toPort: 0, protocol: "-1", cidrBlocks: ["0.0.0.0/0"] },                     
+  ],                                                                                           
+  tags: {                                                                                      
+    Name: "http",                                                                              
+  }                                                                                            
+});    
+  
+let defaultSecurityGroup = pulumi.output(aws.ec2.getSecurityGroup({                           
+  name: "default",                                                                            
+}));
+```
+É importante criarmos um pair de chaves SSH para permitirmos acesso SSH à instância apenas com chaves:
+```                                                                                                                                                                                  
+let keyPair = new aws.ec2.KeyPair("playground-keypair", {                                      
+  publicKey: config.requireSecret("ssh-public-key"),                                           
+});   
+```
+Definimos então, qual _imagem_ queremos que o EC2 utilize para virtualização. Neste caso, vamos utilizar a mais recente da classe `Amazon 2 Linux instances`:                                                                                         
+```
+let ami = pulumi.output(aws.ec2.getAmi({                                                      
+  filters: [                                                                                  
+    { name: "name", values: ["amzn2-ami-hvm-*"] },                                            
+  ],                                                                                          
+  owners: ["137112412989"], // Amazon (public image)                                          
+  mostRecent: true,                                                                           
+}));                                                                                          
+```                                                                                          
+Por último, criamos a instância, utilizando os security groups e AMI previamente definidos:
+```                                                                                  
+let createInstance = function(name, size) {                                               
+  return new aws.ec2.Instance(name, {                                                         
+    tags: { Name: name },                                                                     
+    instanceType: size,                                                                       
+    vpcSecurityGroupIds: [defaultSecurityGroup.id, securityGroupSsh.id, securityGroupHttp.id],
+    ami: ami.id,                                                                              
+    keyName: keyPair.keyName,                                                                 
+  });
+}
+
+let webInstance = createInstance("playground-webserver", "t3.micro"); 
+exports.webUrl = pulumi.interpolate `http://${webInstance.publicDns}`;
+```                                                                                        
+
