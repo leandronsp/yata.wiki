@@ -15,10 +15,12 @@ Neste momento, a forma que utilizamos para acessar a aplicação é através da 
 
 Para expor a aplicação publicamente _a partir de nosso computador_, teríamos que configurar túneis de rede entre outras coisas relativas a _networking_, o que seria um disperdício, mesmo porque não faz sentido nosso computador servir a versão para o cliente, pois isto nos obrigaria a tê-lo sempre ligado. 
 
-#### Servidor virtual privado
+#### Cloud
 Para garantir que a aplicação vai funcionar em algum _computador ligado à internet_, 24 horas por dia, 7 dias por semana, precisamos de um servidor privado e "virtual", ou seja, este servidor tem de estar acessível apenas por nós remotamente, não importando onde esteja _fisicamente_.
 
 Precisamos, portanto, de [computação em nuvem](https://en.wikipedia.org/wiki/Cloud_computing), termo muitas vezes referido por apenas "cloud".
 
-#### Cloud providers
+#### Cloud providers e VPS
 Cloud provider é basicamente uma organização que detém um conjunto de máquinas físicas em determinadas localizações no planeta, e que disponibiliza estas máquinas para uso privado de outras pessoas e empresas, utilizando técnica de [_virtualização_](https://en.wikipedia.org/wiki/Virtualization). Este tipo de serviço é também conhecido como [Virtual Private Server](https://en.wikipedia.org/wiki/Virtual_private_server), ou `VPS`.
+
+Com a consolidação da web como principal forma de comunicação e interação, ao longo dos últimos anos a oferta de cloud providers tem aumentado consideravelmente. Dentre os principais providers utilizados por empresas, podemos destacar: _Amazon Web Services (AWS), Microsoft Azure, Google Cloud Platform (GCP) e Digital Ocean_. Há ainda outros que oferecem VPS de qualidade a preço acessível, como _Linode_ e _Vultr_.
