@@ -39,3 +39,5 @@
 [020 - Segurança nas Passwords](https://github.com/leandronsp/yata/wiki/020---Segurança-nas-Passwords)
 
 [021 - O caminho para Produção: Integração Contínua](https://github.com/leandronsp/yata/wiki/021---O-caminho-pra-Produção:-Integração-cont%C3%ADnua)
+
+[022 - O caminho para Produção: Entrega Contínua](https://github.com/leandronsp/yata/wiki/022---O-caminho-pra-Produção:-Entrega-cont%C3%ADnua)
