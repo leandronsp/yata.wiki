@@ -38,10 +38,10 @@ Temos 2 formas de gerenciar nossos recursos na AWS:
 - [Console Web](https://aws.amazon.com/console/), onde se faz tudo pelo navegador
 - [AWS CLI](https://aws.amazon.com/cli/), um executável que podemos configurar em nossa máquina e fazer praticamente tudo através da nossa máquina. Só basta um terminal...
 
-Entretanto, para criar a conta, é necessário utilizar o navegador. Uma vez criada a conta no _Free Tier_, já podemos começar a utilizar o CLI.
+Entretanto, para criar a conta, é necessário utilizar o navegador. Uma vez criada a conta, já podemos começar a utilizar o CLI.
 
 #### AWS CLI
-Assumindo que o executável foi instalado no computador e devidamente configurado com as credentiais de user em ~/.aws/credentials`, vamos testar com o seguinte comando:
+Assumindo que o executável foi instalado no computador e devidamente configurado com as credentiais de user em ~/.aws/credentials`, vamos testar o CLI com o seguinte comando:
 ```
 aws iam list-users
 ```
@@ -59,7 +59,17 @@ Se a configuração foi feita corretamente, o resultado deverá ser similar a es
         }
 }
 ```
-### Gerindo infra-estrutura com código
-Para começarmos a criar nossa instância no EC2, temos de executar vários comandos no serviço `aws ec2 <command>`. 
+Para começarmos a criar nossa instância no EC2, temos de executar [comandos específicos](https://docs.aws.amazon.com/cli/latest/reference/ec2/) para o serviço `aws ec2 <command>`, tais como:
 
+- `aws ec2 create-security-group {options}` <--- Cria regras de acesso à instância (similar a um "firewall")
+- `aws ec2 create-key-pair {options}` <---- Cria uma chava para acesso SSH à instância
+- `aws ec2 run-instance {options}` <------- Cria a instância
+
+### Gerenciando o estado da infra-estrutura
+O quê acontece se executarmos os comandos do CLI repetidas vezes? Muito provavelmente, os comandos vão retornar com erro informando que os recursos com aqueles nomes/IDs já foram criados. Teríamos que ter uma forma de _controlar o estado_ da infra-estrutura de modo a ignorarmos o que já foi feito e aplicar apenas as mudanças necessárias. 
+
+### Automatizar infra-estrutura com código
+Para fazer isto, teríamos que _criar scripts com linguagens de programação_ que, utilizando a API do AWS CLI, fariam esta gestão do estado bem como versionamento de todos os comandos que foram executados, para facilitar resolução de potenciais problemas e auditoria. Estes scripts poderiam ser criados com _ShellScript, Python, Ruby, Go, etc_, enfim, qualquer linguagem que facilite a automação. Muitas equipes fazem uso massivo de _shell script e python_ para isto, por serem tecnologias amplamente utilizadas em plataformas _UNIX-like_, como Linux.
+
+Entretanto, criar tais scripts consomem tempo e, como a maior parte das pessoas que desenvolvem precisam passar a maior parte do tempo _criando features para o produto final_, ferramentas como [Terraform](https://www.terraform.io) e [Pulumi](https://www.pulumi.com) acabam por ajudar a automatizar a [_infra-estrutura com código_](https://en.wikipedia.org/wiki/Infrastructure_as_code), ou "Infrastructure as Code" (IaC).
 
