@@ -178,5 +178,27 @@ let createInstance = function(name, size) {
 
 let webInstance = createInstance("playground-webserver", "t3.micro"); 
 exports.webUrl = pulumi.interpolate `http://${webInstance.publicDns}`;
-```                                                                                        
+```    
+Estamos quase. Como estamos utilizando configuração para a `public-key` e tbm `ssh-from-ips`, temos de definir estas variaveis diretamente no Pulumi:
+```
+pulumi config set aws:region eu-west-3 <------- mudar
+pulumi config set yata-iac:ssh-from-ip 42.42.10.10/42 <------ mudar
+
+# Cria o keypair no computador local
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/playground-key
+
+# A chave pública será utilizada pela AWS
+cat ~/.ssh/playground-key.pub | pulumi config set --secret yata-iac:ssh-public-key
+```
+Se quiseremos um preview do que será feito na AWS:
+```
+pulumi preview
+```
+Para então, aplicarmos as mudanças:
+```
+pulumi up
+```
+Após a etapa de verificação e confirmação, Pulumi irá executar todas as instruções e guardar o estado, nos permitindo assim controlarmos nossa  infra-estrutura com segurança e versionamento.
+
+Para confirmar, basta ir à Console Web EC2 (navegador) e verificar que a instância foi corretamente criada! 
 
