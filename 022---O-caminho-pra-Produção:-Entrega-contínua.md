@@ -11,7 +11,7 @@ Entretanto também muito se fala do _deploy contínuo_, ou [Continuous Deploymen
 Por enquanto, e por causa da simplicidade, neste projeto vamos trabalhar com _entrega contínua_, deixando o _deploy contínuo_ para sessões futuras. 
 
 ### Acesso à aplicação
-Neste momento, a forma que utilizamos para acessar a aplicação é através da URL `http://localhost:4242/`. Isto funciona se o fizermos a partir do nosso computador (desde que tenhamos subido a aplicação na porta), mas para pessoas que queiram acessar de outros computadores, não o irão conseguir pois o endereço `localhost` sempre aponta para o [IP](https://en.wikipedia.org/wiki/IP_address `127.0.0.1`, que é o IP local de todo e qualquer computador. 
+Neste momento, a forma que utilizamos para acessar a aplicação é através da URL `http://localhost:4242/`. Isto funciona se o fizermos a partir do nosso computador (desde que tenhamos subido a aplicação na porta), mas para pessoas que queiram acessar de outros computadores, não o irão conseguir pois o endereço `localhost` sempre aponta para o [IP](https://en.wikipedia.org/wiki/IP_address) `127.0.0.1`, que é o IP local de todo e qualquer computador. 
 
 Para expor a aplicação publicamente _a partir de nosso computador_, teríamos que configurar túneis de rede entre outras coisas relativas a _networking_, o que seria um disperdício, mesmo porque não faz sentido nosso computador servir a versão para o cliente, pois isto nos obrigaria a tê-lo sempre ligado. 
 
