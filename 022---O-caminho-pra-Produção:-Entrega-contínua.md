@@ -80,7 +80,7 @@ A grande vantagem do Pulumi é que nos permite utilizar linguagens de programaç
 
 Para este projeto, *vamos utilizar o Pulumi* devido à flexibilidade na linguagem, pelo que iremos escrever nossos scripts em [Javascript](https://en.wikipedia.org/wiki/JavaScript). Para isto, temos de ter o NodeJS instalado em nosso computador, assim como [Yarn](https://yarnpkg.com), que iremos utilizar para adicionar as dependências de runtime.
 
-### Configurando IaC com Pulumi
+## Provisionando a infra-estrutura com Pulumi
 Além de [criar uma conta](http://pulumi.com), temos que [instalar](https://www.pulumi.com/docs/get-started/aws/begin/) o executável do Pulumi na nossa máquina local, assim como fizemos com AWS CLI. 
 
 O Pulumi basicamente aborda 3 conceitos principais: 
@@ -200,5 +200,86 @@ pulumi up
 ```
 Após a etapa de verificação e confirmação, Pulumi irá executar todas as instruções e guardar o estado, nos permitindo assim controlarmos nossa  infra-estrutura com segurança e versionamento.
 
-Para confirmar, basta ir à Console Web EC2 (navegador) e verificar que a instância foi corretamente criada! 
+Para confirmar, basta ir à Console Web EC2 (navegador) e verificar que a instância foi corretamente criada! No caso desta instância, a AWS nos forneceu uma URL de acesso HTTP: http://ec2-35-180-55-68.eu-west-3.compute.amazonaws.com. Se entrarmos, vemos uma página padrão da AWS!
+
+## Deploy da aplicação na instância EC2
+Uma vez a instância criada, tudo que temos de fazer é copiar os arquivos do nosso computadorn para o servidor, utilizando SSH, e depois correr o comando no servidor para que a aplicação seja servida. Assim, poderíamos acessar a aplicação pelo navegador: `http://ec2-35-180-55-68.eu-west-3.compute.amazonaws.com:4242` e esperar que funcionasse tal como temos em development. Portanto, as etapas para o deploy são:
+
+- Entrar no servidor com SSH
+- Instalar as dependências da aplicação (Ruby, C e suas dependências)
+- Criar diretórios que não estão no Git (tmp, db)
+- Copiar os diretórios necessários da nossa máquina para o servidor (app, config, lib, etc) com SCP
+- Criar as variáveis de ambiente necessárias para a aplicação funcionar em produção
+- Configurar um _daemon_ que será responsável por executar o comando "rake server" da aplicação. Vamos utilizar o [systemd](https://en.wikipedia.org/wiki/Systemd)
+
+Por enquanto, para manter a simplicidade, vamos utilizar _Bash script_ para o deploy. Portanto, criamos o arquivo `deploy` e começamos a dividir as etapas. Primeira, instalar no servidor as dependências necessárias:
+```
+#!/bin/bash                                                                          
+                                                                                     
+REMOTE_HOST=paris-playground                                                         
+                                                                                     
+SETUP_DEPENDENCIES="gcc gcc-c++ patch readline readline-devel zlib zlib-devel \      
+  libffi-devel openssl-devel make bzip2 autoconf automake libtool bison sqlite-devel"
+                                                                                     
+ssh $REMOTE_HOST "sudo yum install $SETUP_DEPENDENCIES"                              
+```
+Segunda etapa, setup do Ruby:
+```
+SETUP_RUBY="curl -sSL https://rvm.io/mpapis.asc | gpg2 --import - && \ 
+  curl -sSL https://rvm.io/pkuczynski.asc | gpg2 --import - && \       
+  curl -L get.rvm.io | bash -s stable && \                             
+  source /home/ec2-user/.rvm/scripts/rvm && \                          
+  rvm reload && \                                                      
+  rvm install 2.7 && \                                                 
+  rvm use 2.7 --default"                                               
+                                                                       
+ssh $REMOTE_HOST "$SETUP_RUBY"                                         
+```
+Agora, criamos as folders que não estão no Git:
+```
+APP_FOLDER=yata-web                             
+                                                
+ssh $REMOTE_HOST "mkdir -p $APP_FOLDER/tmp/pids"
+ssh $REMOTE_HOST "mkdir -p $APP_FOLDER/db"      
+```
+Quarta etapa, copiamos os diretórios necessários para funcionar a aplicação:
+```
+scp -r app/ config/ bin/ lib/ systemd/ Gemfile Gemfile.lock Rakefile LICENSE README.md $REMOTE_HOST:~/$APP_FOLDER
+```
+Configurando as variáveis de ambiente:
+```
+ssh $REMOTE_HOST "echo \"export APP_PROTOCOL=http\" >> ~/.bashrc"                                        
+ssh $REMOTE_HOST "echo \"export APP_HOST=ec2-35-180-55-68.eu-west-3.compute.amazonaws.com\" >> ~/.bashrc"
+ssh $REMOTE_HOST "echo \"export APP_PORT=4242\" >> ~/.bashrc"                                            
+```
+Última etapa, configurando o systemd para ser o "watcher" do comando de start da nossa aplicação:
+```
+SETUP_SYSTEMD="sudo cp $APP_FOLDER/systemd/yata.service /etc/systemd/system/yata.service && \
+  sudo systemctl enable yata && \                                                            
+  sudo systemctl start yata"                                                                 
+                                                                                             
+ssh $REMOTE_HOST "$SETUP_SYSTEMD"                                                            
+```
+Sendo que, o arquivo `systemd/yata.service` deve ter o seguinte conteúdo:
+```
+[Unit]                                           
+After=network.target                             
+                                                 
+[Service]                                        
+Type=simple                                      
+Restart=Always                                   
+WorkingDirectory=/home/ec2-user/yata-web         
+User=ec2-user                                    
+ExecStart=/bin/bash -lc "bundle exec rake server"
+                                                 
+[Install]                                        
+WantedBy=multi-user.target                       
+```
+Ao correr o comando `./deploy`, este deve terminar sem erros, pelo que também podemos entrar na máquina com SSH para confirmar que os arquivos estão lá.  
+
+Finalizando, ao abrirmos o navegador e acessarmos `http://ec2-35-180-55-68.eu-west-3.compute.amazonaws.com:4242` (lembrando que nosso server está na porta 4242), a aplicação deve funcionar com sucesso!
+
+## Conclusão
+Esta sessão foi bastante densa, mas muito importante para colocarmos nossa aplicação em produção. Abordamos temas cruciais para, em sessões futuras, podermos migrar nossa infra-estrutura para um formato ainda mais profissional. 
+
 
