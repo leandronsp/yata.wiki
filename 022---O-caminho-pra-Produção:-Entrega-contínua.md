@@ -24,3 +24,42 @@ Precisamos, portanto, de [computação em nuvem](https://en.wikipedia.org/wiki/C
 Cloud provider é basicamente uma organização que detém um conjunto de máquinas físicas em determinadas localizações no planeta, e que disponibiliza estas máquinas para uso privado de outras pessoas e empresas, utilizando técnica de [_virtualização_](https://en.wikipedia.org/wiki/Virtualization). Este tipo de serviço é também conhecido como [Virtual Private Server](https://en.wikipedia.org/wiki/Virtual_private_server), ou `VPS`.
 
 Com a consolidação da web como principal forma de comunicação e interação, ao longo dos últimos anos a oferta de cloud providers tem aumentado consideravelmente. Dentre os principais providers utilizados por empresas, podemos destacar: _Amazon Web Services (AWS), Microsoft Azure, Google Cloud Platform (GCP) e Digital Ocean_. Há ainda outros que oferecem VPS de qualidade a preço acessível, como _Linode_ e _Vultr_.
+
+### AWS
+Neste projeto vamos utilizar a AWS pelo facto de ser um provider bastante seguro e que oferece diversos serviços úteis na Cloud. Apesar de existirem outras opções com preços mais acessíveis a pequenos projetos, aprender a trabalhar com AWS é muito importante visto que é utilizado por muitas empresas, pelo que também não difere muito, em termos de conceitos e utilização, de outros providers. O importante é que, antes de tudo, estamos gerenciando nossos recursos em um _VPS_, não importa onde esteja. 
+
+AWS também oferece [um ano gratuito em seus principais serviços de VPS](https://aws.amazon.com/free/?all-free-tier.sort-by=item.additionalFields.SortRank&all-free-tier.sort-order=asc) para novas contas criadas.
+
+#### Criando um servidor para nossa aplicação
+O principal serviço da AWS para VPS é o [EC2](https://aws.amazon.com/ec2/features/), que tem diversos serviços para gestão de _instâncias_ (máquinas virtuais), armazenamento, regras de acesso, load balancers etc. Com EC2 temos o necessário para colocar a aplicação em "produção".
+
+Temos 2 formas de gerenciar nossos recursos na AWS:
+
+- [Console Web](https://aws.amazon.com/console/), onde se faz tudo pelo navegador
+- [AWS CLI](https://aws.amazon.com/cli/), um executável que podemos configurar em nossa máquina e fazer praticamente tudo através da nossa máquina. Só basta um terminal...
+
+Entretanto, para criar a conta, é necessário utilizar o navegador. Uma vez criada a conta no _Free Tier_, já podemos começar a utilizar o CLI.
+
+#### AWS CLI
+Assumindo que o executável foi instalado no computador e devidamente configurado com as credentiais de user em ~/.aws/credentials`, vamos testar com o seguinte comando:
+```
+aws iam list-users
+```
+Se a configuração foi feita corretamente, o resultado deverá ser similar a este:
+```
+{
+    "Users": [
+        {
+            "Path": "/",
+            "UserName": "my-user",
+            "UserId": "AXKSFPSLDS2334SS",
+            "Arn": "arn:aws:iam::999999:user/my-user",
+            "CreateDate": "2018-04-15T10:28:20+00:00",
+            "PasswordLastUsed": "2021-03-16T14:14:29+00:00"
+        }
+}
+```
+### Gerindo infra-estrutura com código
+Para começarmos a criar nossa instância no EC2, temos de executar vários comandos no serviço `aws ec2 <command>`. 
+
+
