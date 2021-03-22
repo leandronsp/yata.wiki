@@ -43,3 +43,9 @@
 [022 - O caminho para Produção: Entrega Contínua](https://github.com/leandronsp/yata/wiki/022---O-caminho-pra-Produção:-Entrega-cont%C3%ADnua)
 
 [023 - Implementando ação de Logout e introdução a CSS](https://github.com/leandronsp/yata/wiki/023---Implementando-Logout-da-aplicação-e-introdução-a-CSS)
+
+[024 - Adicionando domínio ao site](https://github.com/leandronsp/yata/wiki/024---Adicionando-dom%C3%ADnio-ao-site)
+
+[025 - Servindo a aplicação na porta 80 com NGINX](https://github.com/leandronsp/yata/wiki/025---Servindo-a-aplicação-na-porta-80-com-NGINX)
+
+[026 - Configurando site seguro com HTTPS](https://github.com/leandronsp/yata/wiki/026---Configurando-site-seguro-(HTTPS))
