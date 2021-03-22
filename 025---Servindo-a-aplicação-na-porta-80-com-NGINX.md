@@ -13,7 +13,7 @@ socket = TCPServer.new(80)
 Mas não é uma boa prática, pois teríamos que lidar com diversas especifidades da porta 80 uma vez que, sendo a porta "padrão" para aplicações web, é exposta a diversos tipos de ataques e desafios de networking.
 
 ### Reverse Proxy na frente
-Melhor opção é o _appserver_ estar em outra porta (ex. 4242, 3000, 5000, etc), e colocarmos _outro servidor web_ capaz de atender os pedidos na porta 80. A vantagem é que esse **outro** server pode lidar com várias coisas, tais como:
+Melhor opção é o _appserver_ estar em outra porta (ex. 4242, 3000, 5000, etc), e colocarmos _outro servidor web_ capaz de atender os pedidos na porta 80. A vantagem é que esse **outro** server pode lidar com vários desafios, tais como:
 
 - distribuir carga para nossa aplicação. Deste modo, poderíamos ter várias "instâncias" da nossa aplicação web em diferentes portas
 - diminuir o tamanho do conteúdo enviado pelo servidor, deste modo poupando espaço no storage dos navegadores dos clientes
