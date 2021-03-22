@@ -1,1 +1,1 @@
-TODO
+Já vimos anteriormente [como funciona o Login](https://github.com/leandronsp/yata/wiki/018---Implementando-a-ação-de-Login), que basicamente é um response header chamado `Set-Cookie` enviado para o navegador, que o guarda no seu Cookie storage e utiliza-o em requests futuros para aquele _específico domínio_.
