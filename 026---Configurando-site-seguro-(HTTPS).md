@@ -36,7 +36,7 @@ Para que nosso app server seja capaz de "abrir" a mensagem HTTPS, teríamos que 
 - instalar o certificado TLS do domínio no servidor
 - decriptar a mensagem do client
 
-Esta tarefa já foi bem resolvida. E, por sorte nossa, o NGINX tem suporte a isto. Definimos então o cenário para "terminar o TLS":
+Esta tarefa já foi bem resolvida. E, por sorte nossa, o NGINX tem suporte a isto. Definimos então o cenário para _terminar o TLS_:
 
 - navegador cria o envelope com a chave e envia mensagem através do HTTP
 - (hacker até pode ver a mensagem mas vai estar toda embaralhada)
@@ -44,4 +44,4 @@ Esta tarefa já foi bem resolvida. E, por sorte nossa, o NGINX tem suporte a ist
 - NGINX utiliza o certificado TLS previamente instalado para decriptar a mensagem
 - NGINX envia a mensagem para o nosso app webserver (na porta 80, 4242, 5000, onde quer que nosso app esteja)
 
-Assim, não precisamos nos preocupar, deixando esta função de "terminar o TLS" apenas no NGINX. Este tipo de técnica chama-se [TLS Termination](https://en.wikipedia.org/wiki/TLS_termination_proxy).
+Assim, não precisamos nos preocupar, deixando esta função de **terminar o TLS** apenas no NGINX. Este tipo de técnica chama-se [TLS Termination](https://en.wikipedia.org/wiki/TLS_termination_proxy).
