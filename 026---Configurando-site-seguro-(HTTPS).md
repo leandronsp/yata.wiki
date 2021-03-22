@@ -47,4 +47,48 @@ Esta tarefa já foi bem resolvida. E, por sorte nossa, o NGINX tem suporte a ist
 Assim, não precisamos nos preocupar, deixando esta função de **terminar o TLS** apenas no NGINX. Este tipo de técnica chama-se [TLS Termination](https://en.wikipedia.org/wiki/TLS_termination_proxy).
 
 ### Configurando HTTPS para a aplicação no NGINX
-Primeiramente, precisamos utilizar uma ferramenta que "solicita" a uma [entidade certificadora](https://en.wikipedia.org/wiki/Certificate_authority) o certificado TLS para o domínio da aplicação, neste caso, `yata42.online`. Uma entidade bastante confiável e reconhecida por praticamente todos os navegadores web, é a [Let's Encrypt](https://letsencrypt.org). 
+Primeiramente, precisamos utilizar uma ferramenta que "solicita" a uma [entidade certificadora](https://en.wikipedia.org/wiki/Certificate_authority) o certificado TLS para o domínio da aplicação, neste caso, `yata42.online`. 
+
+Uma entidade bastante confiável e reconhecida por praticamente todos os navegadores web, é a [Let's Encrypt](https://letsencrypt.org). Podemos soliticar certificados gratuitamente, desde que sejamos os proprietários do domínio em questão. Como temos os `DNS Records` apontando para o IP da nossa instância, se solicitarmos o certificado a partir deste IP teremos o certificado pois o Let's Encrypt irá _reconhecer_ que somos os detentores. 
+
+### Let's Encrypt API / Certbot
+O Let's Encrypt disponibiliza uma API HTTP onde podemos fazer os devidos pedidos, entretanto há uma ferramenta bastante difundidade na comunidade Linux que é o [Certbot](https://certbot.eff.org). O Certbot faz os pedidos ao Let's Encrypt e também cuida da gestão de renovação dos certificados sempre que for necessário. Tudo isto automatizado diretamente do nosso servidor.  
+
+Vamos então, instalar o certbot manager com plugin para o NGINX:
+```
+sudo yum install certbot certbot-nginx
+```
+Agora, solicitamos o certificado TLS para `yata42.online` junto à entidade Let's Encrypt:
+```
+sudo certbot certonly --nginx -d yata42.online
+```
+A entidade irá validar a propriedade do domínio e, em caso de sucesso, irá emitir um certificado em `/etc/letsencrypt/live/yata42.online/fullchain.pem`
+
+Por último, vamos atualizar nosso site NGINX para que este saiba atender a pedidos na porta 443 com o certificado TLS:
+
+`/etc/nginx/conf.d/yata.conf`
+```
+server {
+  listen 443 ssl;
+  server_name yata42.online;
+  ssl_certificate /etc/letsencrypt/live/yata42.online/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/yata42.online/privkey.pem;
+  include /etc/letsencrypt/options-ssl-nginx.conf;
+  ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+  location / {
+    proxy_pass http://127.0.0.1:4242;
+    proxy_set_header X-Forwarded-Host yata42.online;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+  }
+}
+
+server {
+  listen 80;
+  server_name yata42.online;
+  return 301 https://$host$request_uri;
+}
+```
+Reiniciamos o NGINX e _voilà_! Temos nosso site super seguro com HTTPS: https://yata42.online. Inclusive, nesta configuração está o redirecionamento (301) de pedidos HTTP para HTTPS, e desta forma nenhum user conseguirá acessar de forma não-segura, mesmo que digite "http" no nevagedor.
+
