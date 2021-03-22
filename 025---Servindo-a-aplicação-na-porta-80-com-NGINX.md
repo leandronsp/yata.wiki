@@ -1,6 +1,6 @@
 Até agora, tivemos que sempre acessar a app através da porta `4242`, definição que se encontra no start do `TCPServer` em `./bin/server`. Mas para um cliente, "ver" a porta explícita na URL (`http://yata42.online:4242`) não parece profissional. Por outro lado, também sabemos que, conforme [vimos ainda nas primeiras sessões](https://github.com/leandronsp/yata/wiki/001---TCP-Server-em-Ruby), é sempre necessário definirmos a porta no socket TCP.
 
-Uma boa solução seria, ao digitarmos `http://yata42.online`, que a porta fosse "omitida" e que o servidor soubesse de que porta se trata. 
+Uma boa solução seria, ao digitarmos `http://yata42.online`, que a porta fosse "omitida" e que o servidor soubesse qual porta queremos acessar.
 
 Esta porta existe. **É a porta 80**.
 
