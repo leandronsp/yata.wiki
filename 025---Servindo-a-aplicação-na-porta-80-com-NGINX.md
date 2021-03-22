@@ -20,7 +20,7 @@ Melhor opção é o _appserver_ estar em outra porta (ex. 4242, 3000, 5000, etc)
 - verificar que as mensagens chegam em formato seguro (criptografado)
 - entre diversas outras funcionalidades que nos poupariam muito tempo de desenvolvimento
 
-A este tipo de "web server especial que fica na frente de outro", chamamos de `proxy` ou `reverse proxy`. Os proxy servers mais utilizados são: [HA Proxy](http://www.haproxy.org), [NGINX](http://nginx.org) e [Apache HTTP Server](https://httpd.apache.org). Neste projeto, **vamos utilizar o NGINX** por ser gratuito, muito consistente e bem mantido pela comunidade e empresas.
+A este tipo de "web server especial que fica na frente de outro", chamamos de [Reverse Proxy](https://en.wikipedia.org/wiki/Reverse_proxy). Os proxy servers mais utilizados são: [HA Proxy](http://www.haproxy.org), [NGINX](http://nginx.org) e [Apache HTTP Server](https://httpd.apache.org). Neste projeto, **vamos utilizar o NGINX** por ser gratuito, muito consistente e bem mantido pela comunidade e empresas.
 
 ### Configurando a aplicação no NGINX
 [Após instalar o NGINX] no mesmo servidor de nossa aplicação, vamos adicionar o a configuração do "site NGINX":
