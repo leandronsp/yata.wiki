@@ -23,4 +23,16 @@ Melhor opção é o _appserver_ estar em outra porta (ex. 4242, 3000, 5000, etc)
 A este tipo de "web server especial que fica na frente de outro", chamamos de `proxy` ou `reverse proxy`. Os proxy servers mais utilizados são: [HA Proxy](http://www.haproxy.org), [NGINX](http://nginx.org) e [Apache HTTP Server](https://httpd.apache.org). Neste projeto, **vamos utilizar o NGINX** por ser gratuito, muito consistente e bem mantido pela comunidade e empresas.
 
 ### Configurando a aplicação no NGINX
-[Após instalar o NGINX] no mesmo servidor de nossa aplicação, vamos adicionar o a configura˜
+[Após instalar o NGINX] no mesmo servidor de nossa aplicação, vamos adicionar o a configuração do "site NGINX":
+
+`etc/nginx/conf.d/yata.conf`
+```
+server {
+  listen 80; 
+  server_name yata42.online;
+  location / {
+    proxy_pass http://127.0.0.1:4242; <---- aqui o NGINX faz o proxy e encaminhamento do request para a porta onde está a aplicação
+  }
+}
+```
+Reiniciamos o NGINX com `sudo service nginx restart` e pronto, já conseguimos acessar a aplicação (`http://yata42.online`) de uma forma muito mais profissional!
