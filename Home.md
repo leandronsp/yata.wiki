@@ -43,3 +43,5 @@
 [022 - O caminho para Produção: Entrega Contínua](https://github.com/leandronsp/yata/wiki/022---O-caminho-pra-Produção:-Entrega-cont%C3%ADnua)
 
 [023 - Implementando ação de Logout e introdução a CSS](https://github.com/leandronsp/yata/wiki/023---Implementando-Logout-da-aplicação-e-introdução-a-CSS)
+
+[024 - Configurando HTTPS para a aplicação](https://github.com/leandronsp/yata/wiki/024---Configurando-HTTPS-para-a-aplicação)
