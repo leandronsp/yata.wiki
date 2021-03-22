@@ -45,3 +45,6 @@ Esta tarefa já foi bem resolvida. E, por sorte nossa, o NGINX tem suporte a ist
 - NGINX envia a mensagem para o nosso app webserver (na porta 80, 4242, 5000, onde quer que nosso app esteja)
 
 Assim, não precisamos nos preocupar, deixando esta função de **terminar o TLS** apenas no NGINX. Este tipo de técnica chama-se [TLS Termination](https://en.wikipedia.org/wiki/TLS_termination_proxy).
+
+### Configurando HTTPS para a aplicação no NGINX
+Primeiramente, precisamos utilizar uma ferramenta que "solicita" a uma [entidade certificadora](https://en.wikipedia.org/wiki/Certificate_authority) o certificado TLS para o domínio da aplicação, neste caso, `yata42.online`. Uma entidade bastante confiável e reconhecida por praticamente todos os navegadores web, é a [Let's Encrypt](https://letsencrypt.org). 
