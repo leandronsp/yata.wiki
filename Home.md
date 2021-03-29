@@ -49,3 +49,5 @@
 [025 - Servindo a aplicação na porta 80 com NGINX](https://github.com/leandronsp/yata/wiki/025---Servindo-a-aplicação-na-porta-80-com-NGINX)
 
 [026 - Configurando site seguro com HTTPS](https://github.com/leandronsp/yata/wiki/026---Configurando-site-seguro-(HTTPS))
+
+[027 - Servindo arquivos CSS](https://github.com/leandronsp/yata/wiki/027---Servindo-arquivos-CSS)
