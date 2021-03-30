@@ -38,7 +38,7 @@ Como representar isto com HTML dinâmico?
 Num cenário em que a pessoa tem sempre 3 tarefas isto seria fácil, pois basta apenas substituir como fazemos com o email, que sabemos que é sempre apenas _um e somente um_. Contudo, sabemos que não é assim. As pessoas podem ter lista variadas de tarefas, desde ZERO até dezenas ou centenas. Representar isto de forma dinâmica não é trivial, pelo que precisamos criar um componente de _template dinâmico_.
 
 ### Criando o componente de templates
-Podemos começar por escrever a primeira versão do componente que faz apenas uma substituição básica. Vamos listas algumas características muito importantes:
+Podemos começar por escrever a primeira versão do componente que faz apenas uma substituição básica. Vamos listar algumas características muito importantes:
 
 - O componente deve ter um estado interno e isolado, pois irá aplicar substituições no conteúdo, alterando o estado
 - O componente deve receber o conteúdo original e fazer uma cópia para seu estado "interno"
