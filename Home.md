@@ -51,3 +51,5 @@
 [026 - Configurando site seguro com HTTPS](https://github.com/leandronsp/yata/wiki/026---Configurando-site-seguro-(HTTPS))
 
 [027 - Servindo arquivos CSS](https://github.com/leandronsp/yata/wiki/027---Servindo-arquivos-CSS)
+
+[028 - Utilizando templates dinâmicos nas views HTML (parte 1)](https://github.com/leandronsp/yata/wiki/028---Utilizando-templates-dinâmicos-nas-views-HTML-(parte-1))
