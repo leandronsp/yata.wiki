@@ -67,7 +67,9 @@ class TemplateEngine
   end     
 end                                                    
 ```
-O `initialize` é o "construtor" do objeto, que recebe o conteúdo e guarda em seu estado interno `@content`, fazendo uma cópia (`.dup`). Apresentamos depois os 2 métodos restantes:
+O `initialize` é o "construtor" do objeto, que recebe o conteúdo e guarda a cópia duplicada em seu estado interno `@content`.
+
+Apresentamos então os 2 métodos restantes:
 
 - `apply_substitution(original, new_value)`, que recebe o valor para ser substituído e o novo valor, e aplica a mudança no `@content` interno com `.gsub!`
 - `render`, que apenas retorna o conteúdo atual do estado da variável `@content`
