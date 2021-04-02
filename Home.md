@@ -53,3 +53,5 @@
 [027 - Servindo arquivos CSS](https://github.com/leandronsp/yata/wiki/027---Servindo-arquivos-CSS)
 
 [028 - Utilizando templates dinâmicos nas views HTML (parte 1)](https://github.com/leandronsp/yata/wiki/028---Utilizando-templates-dinâmicos-nas-views-HTML-(parte-1))
+
+[029] - Utilizando templates dinâmicos nas views HTML (parte 2)](https://github.com/leandronsp/yata/wiki/%5B029%5D---Utilizando-templates-dinâmicos-nas-views-HTML-(parte-2))
