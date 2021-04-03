@@ -55,3 +55,5 @@
 [028 - Utilizando templates dinâmicos nas views HTML (parte 1)](https://github.com/leandronsp/yata/wiki/028---Utilizando-templates-dinâmicos-nas-views-HTML-(parte-1))
 
 [029 - Utilizando templates dinâmicos nas views HTML (parte 2)](https://github.com/leandronsp/yata/wiki/%5B029%5D---Utilizando-templates-dinâmicos-nas-views-HTML-(parte-2))
+
+[030 - Implementando a interface Rack](https://github.com/leandronsp/yata/wiki/030---Implementando-a-interface-Rack-para-a-aplicação-Web)
