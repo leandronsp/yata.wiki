@@ -59,3 +59,5 @@
 [030 - Implementando a interface Rack](https://github.com/leandronsp/yata/wiki/030---Implementando-a-interface-Rack-para-a-aplicação-Web)
 
 [031 - Implementanto Server-side rendering (SSR) ao criar uma nova Task](https://github.com/leandronsp/yata/wiki/031---Implementando-Server-side-partial-rendering-(SSR)-ao-criar-uma-nova-Task)
+
+[032 - Implementando Docker](https://github.com/leandronsp/yata/wiki/032---Implementando-Docker)
